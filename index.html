@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camarote Gutierre Filmes · MorumBIS</title>
+<meta name="description" content="Guia de acesso ao Camarote Gutierre Filmes no Estádio MorumBIS: como chegar, portão de entrada e tudo o que você precisa saber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0c0c0d;
+    --bg-1:#141416;
+    --bg-2:#1a1a1d;
+    --bg-3:#212225;
+    --accent:#de0757;
+    --accent-hover:#f01a68;
+    --accent-mid:#b1074d;
+    --accent-deep:#9a0947;
+    --accent-darkest:#810b41;
+    --text-0:#ffffff;
+    --text-1:#c9c9cc;
+    --text-2:#969696;
+    --border:rgba(255,255,255,0.09);
+    --border-strong:rgba(255,255,255,0.16);
+    --shadow-md: rgba(0,0,0,0.35) 0px 8px 8px;
+    --shadow-lg: rgba(0,0,0,0.55) 0px 16px 40px;
+    --shadow-accent: rgba(222,7,87,0.35) 0px 8px 28px;
+    --radius-s:6px;
+    --radius-m:12px;
+    --radius-l:20px;
+    --radius-pill:999px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--text-0);
+    font-family:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* grain texture overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    pointer-events:none;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--accent);color:#fff;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Top brand bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;
+    padding:14px 24px;
+    background:linear-gradient(to bottom, rgba(12,12,13,0.92), rgba(12,12,13,0.6) 70%, transparent);
+    backdrop-filter:blur(6px);
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:800;letter-spacing:1.5px;font-size:13px;text-transform:uppercase;
+    flex-shrink:0;
+  }
+  .brand img{width:32px;height:32px;object-fit:contain;flex-shrink:0;}
+  .brand small{display:block;font-weight:500;letter-spacing:1px;color:var(--text-2);font-size:9px;margin-top:2px;text-transform:none;}
+  .topnav{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;}
+  .topnav a{
+    font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--text-1);padding:8px 16px;border-radius:var(--radius-pill);
+    transition:background .2s ease, color .2s ease;
+  }
+  .topnav a:hover, .topnav a.active{background:rgba(255,255,255,0.08);color:#fff;}
+  .topbar .cta-mini{
+    font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    padding:9px 18px;border-radius:var(--radius-pill);
+    border:1px solid var(--border-strong);
+    background:rgba(255,255,255,0.04);
+    transition:all .25s ease;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .topbar .cta-mini:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3);}
+  @media (max-width:768px){ .topnav{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:140px 24px 100px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:var(--bg-0);
+  }
+  .hero-video{
+    position:absolute;inset:0;overflow:hidden;
+    background:var(--bg-0);
+  }
+  .hero-video iframe{
+    position:absolute;top:50%;left:50%;
+    width:177.78vh;height:100vh; /* 16:9 driven by viewport height */
+    min-width:100%;min-height:56.25vw; /* 16:9 driven by viewport width — whichever is larger wins, so it always covers */
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    border:0;
+    display:block;
+  }
+  .hero-bg .scrim{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(222,7,87,0.30), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 85% 90%, rgba(154,9,71,0.24), transparent 60%),
+      linear-gradient(180deg, rgba(12,12,13,0.55) 0%, rgba(12,12,13,0.72) 55%, var(--bg-0) 100%);
+  }
+  .hero-bg .glow{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:0.5;
+  }
+  .hero-bg .glow.g1{width:520px;height:520px;background:var(--accent-deep);top:-220px;left:-160px;}
+  .hero-bg .glow.g2{width:420px;height:420px;background:var(--accent);bottom:-200px;right:-140px;opacity:0.35;}
+
+  .sound-toggle{
+    position:absolute;z-index:3;bottom:24px;right:24px;
+    display:flex;align-items:center;gap:8px;
+    background:rgba(12,12,13,0.7);backdrop-filter:blur(8px);
+    border:1px solid var(--border-strong);
+    color:#fff;padding:10px 16px;border-radius:var(--radius-pill);
+    font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    cursor:pointer;transition:background .2s ease;
+  }
+  .sound-toggle:hover{background:rgba(30,30,32,0.85);}
+  .sound-toggle svg{width:15px;height:15px;flex-shrink:0;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--text-1);
+    padding:8px 18px;border-radius:var(--radius-pill);
+    border:1px solid var(--border-strong);
+    background:rgba(255,255,255,0.04);
+    position:relative;z-index:2;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  .hero h1{
+    position:relative;z-index:2;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    font-weight:800;
+    letter-spacing:-1.5px;
+    line-height:1.05;
+    max-width:900px;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, var(--accent) 0%, #ff5f96 45%, var(--accent) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{
+    position:relative;z-index:2;
+    max-width:560px;
+    color:var(--text-1);
+    font-size:clamp(1rem,1.6vw,1.15rem);
+    font-weight:400;
+    margin-bottom:40px;
+  }
+
+  .hero-ctas{position:relative;z-index:2;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:56px;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+    padding:16px 30px;border-radius:var(--radius-pill);
+    border:none;cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{
+    background:var(--accent);color:#fff;
+    box-shadow:var(--shadow-accent);
+  }
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 12px 34px rgba(222,7,87,0.45);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.03);
+    color:var(--text-0);
+    border:1px solid var(--border-strong);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.09);transform:translateY(-2px);}
+  .btn svg{width:16px;height:16px;flex-shrink:0;}
+
+  .hero-facts{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--radius-l);
+    overflow:hidden;
+    max-width:920px;width:100%;
+    box-shadow:var(--shadow-lg);
+  }
+  .fact{
+    background:rgba(20,20,22,0.85);
+    padding:22px 18px;
+    text-align:left;
+  }
+  .fact .flabel{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-2);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .fact .flabel svg{width:14px;height:14px;color:var(--accent);}
+  .fact .fvalue{font-size:14.5px;font-weight:700;color:var(--text-0);line-height:1.35;}
+
+  .scroll-cue{
+    position:relative;z-index:2;margin-top:52px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    color:var(--text-2);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  /* ---------- Section shell ---------- */
+  section{position:relative;padding:110px 0;}
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-1px;margin-bottom:14px;
+  }
+  .section-head p{color:var(--text-1);font-size:1.02rem;}
+
+  /* ---------- Steps ---------- */
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    margin-bottom:56px;
+  }
+  .step{
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:26px 22px;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+  }
+  .step:hover{transform:translateY(-4px);border-color:var(--border-strong);background:var(--bg-3);}
+  .step .num{
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg, var(--accent), var(--accent-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:14px;color:#fff;
+    margin-bottom:18px;
+    box-shadow:0 6px 16px rgba(222,7,87,0.35);
+  }
+  .step h3{font-size:15.5px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px;}
+  .step p{font-size:13.6px;color:var(--text-2);line-height:1.55;}
+  .step .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.6px;
+    padding:4px 10px;border-radius:var(--radius-pill);
+    background:rgba(222,7,87,0.14);color:#ff85ac;
+  }
+
+  /* ---------- Map ---------- */
+  .map-card{
+    border-radius:var(--radius-l);
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-lg);
+    position:relative;
+  }
+  .map-card iframe{width:100%;height:380px;border:0;display:block;filter:grayscale(0.35) contrast(1.05) brightness(0.9);}
+  .map-card .map-tag{
+    position:absolute;top:16px;left:16px;
+    background:rgba(12,12,13,0.85);backdrop-filter:blur(6px);
+    border:1px solid var(--border-strong);
+    padding:10px 16px;border-radius:var(--radius-m);
+    font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  .map-card .map-tag svg{width:15px;height:15px;color:var(--accent);}
+
+  /* ---------- Callout ---------- */
+  .callout{
+    max-width:900px;margin:64px auto 0;
+    background:linear-gradient(135deg, rgba(222,7,87,0.14), rgba(154,9,71,0.06));
+    border:1px solid rgba(222,7,87,0.35);
+    border-radius:var(--radius-l);
+    padding:36px 40px;
+    display:flex;gap:22px;align-items:flex-start;
+    box-shadow:0 20px 50px rgba(222,7,87,0.12);
+  }
+  .callout .icon{
+    flex-shrink:0;width:48px;height:48px;border-radius:50%;
+    background:var(--accent);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(222,7,87,0.4);
+  }
+  .callout .icon svg{width:24px;height:24px;color:#fff;}
+  .callout h4{font-size:16.5px;font-weight:800;margin-bottom:8px;letter-spacing:-.2px;}
+  .callout p{color:var(--text-1);font-size:14.5px;line-height:1.6;}
+
+  /* ---------- Gate diagram ---------- */
+  .diagram-card{
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-l);
+    padding:44px 28px 30px;
+    box-shadow:var(--shadow-md);
+  }
+  .diagram-card svg{width:100%;height:auto;display:block;}
+  .diagram-legend{
+    display:flex;gap:28px;justify-content:center;margin-top:24px;flex-wrap:wrap;
+  }
+  .diagram-legend .item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-1);}
+  .diagram-legend .swatch{width:12px;height:12px;border-radius:3px;}
+
+  /* ---------- Exit steps ---------- */
+  .exit-list{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+    max-width:900px;margin:0 auto;
+  }
+  .exit-item{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-m);
+    padding:18px 20px;
+  }
+  .exit-item .ico{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    background:rgba(222,7,87,0.14);display:flex;align-items:center;justify-content:center;
+  }
+  .exit-item .ico svg{width:19px;height:19px;color:var(--accent);}
+  .exit-item h4{font-size:14.5px;font-weight:700;margin-bottom:4px;}
+  .exit-item p{font-size:13.3px;color:var(--text-2);line-height:1.5;}
+
+  /* ---------- Closing ---------- */
+  .closing{
+    text-align:center;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 40%, rgba(222,7,87,0.22), transparent 65%),
+      var(--bg-1);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .closing blockquote{
+    max-width:700px;margin:0 auto 44px;
+    font-size:clamp(1.4rem,3vw,2.1rem);
+    font-weight:700;letter-spacing:-.5px;line-height:1.4;
+    padding:0 16px;
+  }
+  .closing blockquote span{color:var(--accent);}
+  .closing .signoff{color:var(--text-2);font-size:14px;margin-bottom:36px;}
+
+  /* ---------- Sobre a Gutierre ---------- */
+  .story-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:64px;
+  }
+  .story-row blockquote{
+    position:relative;
+    font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:700;letter-spacing:-.4px;line-height:1.45;
+    padding-left:26px;margin-bottom:18px;
+    border-left:2px solid var(--accent);
+  }
+  .story-row blockquote::before{
+    content:"\201C";
+    position:absolute;left:-10px;top:-38px;
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:5rem;font-weight:700;line-height:1;
+    color:var(--accent);opacity:0.35;
+  }
+  .story-row p{color:var(--text-1);font-size:14.5px;line-height:1.7;margin-bottom:14px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .chip{
+    font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:8px 16px;border-radius:var(--radius-pill);
+    border:1px solid var(--border-strong);color:var(--text-1);
+    background:rgba(255,255,255,0.03);
+  }
+  .stat-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:var(--radius-l);overflow:hidden;
+  }
+  .stat-cell{background:rgba(20,20,22,0.85);padding:26px 20px;text-align:center;}
+  .stat-cell .num{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(100deg, #fff, #ff85ac); -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat-cell .lbl{font-size:11.5px;color:var(--text-2);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-top:6px;}
+
+  .clients-strip{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:44px 0 0;
+  }
+  .clients-strip span{
+    font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--text-2);
+    padding:8px 14px;border-radius:var(--radius-s);border:1px solid var(--border);
+  }
+
+  .video-showcase{margin-top:64px;}
+  .player-card{
+    position:relative;border-radius:var(--radius-l);overflow:hidden;
+    border:1px solid var(--border);box-shadow:var(--shadow-lg);
+    aspect-ratio:16/9;background:var(--bg-2);
+    cursor:pointer;
+  }
+  .player-card iframe{width:100%;height:100%;border:0;display:block;}
+  .player-card .player-poster{width:100%;height:100%;object-fit:cover;display:block;}
+  .player-card .player-play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35));
+    transition:background .2s ease;
+  }
+  .player-card:hover .player-play{background:linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.45));}
+  .player-card .player-play svg{
+    width:68px;height:68px;color:#fff;
+    filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6));
+    transition:transform .2s ease;
+  }
+  .player-card:hover .player-play svg{transform:scale(1.08);}
+
+  .video-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;
+  }
+  .video-thumb{
+    position:relative;border-radius:var(--radius-m);overflow:hidden;cursor:pointer;
+    aspect-ratio:16/9;border:1px solid var(--border);background:var(--bg-2);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .video-thumb:hover{transform:translateY(-3px);border-color:var(--border-strong);}
+  .video-thumb.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(222,7,87,0.4);}
+  .video-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .video-thumb .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.55));
+  }
+  .video-thumb .play svg{width:30px;height:30px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.6));}
+  .video-thumb .ttl{
+    position:absolute;left:0;right:0;bottom:0;padding:8px 10px;
+    font-size:11px;font-weight:700;color:#fff;line-height:1.3;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+  }
+  .more-videos{text-align:center;margin-top:28px;}
+  .more-videos a{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--text-1);border-bottom:1px solid var(--border-strong);padding-bottom:2px;
+  }
+  .more-videos a:hover{color:var(--accent);border-color:var(--accent);}
+
+  @media (max-width:900px){
+    .story-row{grid-template-columns:1fr;gap:24px;}
+    .video-grid{grid-template-columns:repeat(3,1fr);}
+    .stat-strip{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .video-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---------- Form CTA ---------- */
+  .form-card{
+    max-width:760px;margin:0 auto;
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-l);
+    padding:44px;
+    display:flex;justify-content:space-between;align-items:center;gap:28px;
+    flex-wrap:wrap;
+    box-shadow:var(--shadow-md);
+  }
+  .form-card h3{font-size:19px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px;}
+  .form-card p{color:var(--text-2);font-size:13.8px;max-width:380px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:60px 0 40px;}
+  .footer-grid{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;
+    padding-bottom:32px;border-bottom:1px solid var(--border);margin-bottom:24px;
+  }
+  .footer-brand{font-weight:800;letter-spacing:1.5px;font-size:14px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .footer-brand .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .footer-tag{color:var(--text-2);font-size:13px;max-width:280px;line-height:1.6;}
+  .footer-contact{display:flex;flex-direction:column;gap:6px;font-size:13.5px;}
+  .footer-contact a{color:var(--text-1);transition:color .2s;}
+  .footer-contact a:hover{color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;color:var(--text-2);font-size:12px;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- Floating WhatsApp ---------- */
+  .fab{
+    position:fixed;bottom:26px;right:26px;z-index:200;
+    display:flex;align-items:center;gap:10px;
+    background:var(--accent);color:#fff;
+    padding:14px 20px 14px 16px;border-radius:var(--radius-pill);
+    box-shadow:0 10px 30px rgba(222,7,87,0.45);
+    font-size:13px;font-weight:700;letter-spacing:.4px;
+    transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease, visibility .25s ease;
+  }
+  .fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 36px rgba(222,7,87,0.6);}
+  /* Hidden from the closing section onward — those sections already carry their own
+     WhatsApp CTA, and on mobile the fixed fab would otherwise sit on top of the
+     "Responder formulário" button and the exit-step cards. */
+  .fab.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);}
+  .fab svg{width:20px;height:20px;flex-shrink:0;}
+  .fab span{white-space:nowrap;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-facts{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    section{padding:84px 0;}
+    .closing blockquote{font-size:clamp(1.3rem,4.4vw,1.9rem);padding:0 6px;}
+    .closing{padding:84px 0;}
+  }
+  @media (max-width:560px){
+    .hero{padding-top:120px;}
+    .hero-facts{grid-template-columns:1fr 1fr;}
+    .steps{grid-template-columns:1fr;}
+    .exit-list{grid-template-columns:1fr;}
+    .callout{flex-direction:column;padding:28px;}
+    .form-card{padding:30px 24px;flex-direction:column;text-align:center;}
+    .form-card p{max-width:none;}
+    .fab span{display:none;}
+    .fab{padding:15px;}
+    .footer-grid{flex-direction:column;}
+    section{padding:64px 0;}
+    .sound-toggle{bottom:16px;right:16px;padding:9px 14px;}
+    .sound-toggle span{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <a class="brand" href="#topo">
+    <img src="assets/logo.png" alt="Gutierre Filmes">
+    <div>
+      GUTIERRE FILMES
+      <small>Camarote · MorumBIS</small>
+    </div>
+  </a>
+  <nav class="topnav">
+    <a href="#chegar">O Camarote</a>
+    <a href="#sobre">A Gutierre</a>
+  </nav>
+  <a class="cta-mini" href="#chegar">Como chegar</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="hero-bg">
+    <div class="hero-video" id="heroVideoWrap"></div>
+    <div class="scrim"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+  </div>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ativar som do vídeo">
+    <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+    <span id="soundLabel">Ativar som</span>
+  </button>
+
+  <div class="eyebrow"><span class="dot"></span> Guia de acesso do convidado</div>
+
+  <h1>Bem-vindo ao seu<br><em>Camarote</em> no MorumBIS</h1>
+  <p class="sub">Preparamos este guia rápido para que sua chegada seja tranquila, prática e cheia de boas vibrações, do jeito Gutierre Filmes de receber.</p>
+
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#chegar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      Como chegar
+    </a>
+    <a class="btn btn-ghost" id="whatsHero" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.9 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.81 2 .88 2.15.07.14.12.31.02.5-.1.19-.15.3-.29.46-.14.16-.3.36-.43.48-.14.14-.29.29-.13.57.17.28.75 1.24 1.61 2.01 1.1 1 2.03 1.31 2.31 1.46.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+
+  <div class="hero-facts">
+    <div class="fact">
+      <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Endereço</div>
+      <div class="fvalue">Praça Roberto Gomes Pedrosa, 1, Morumbi, SP</div>
+    </div>
+    <div class="fact">
+      <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-6h6v6"/></svg>Entrada</div>
+      <div class="fvalue">Portão 16, acesso 16B</div>
+    </div>
+    <div class="fact">
+      <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Chegue com</div>
+      <div class="fvalue">1 hora de antecedência</div>
+    </div>
+    <div class="fact">
+      <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ao chegar</div>
+      <div class="fvalue">Avise pelo WhatsApp</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Role para saber mais</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ============ COMO CHEGAR ============ -->
+<section id="chegar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Passo a passo</span>
+      <h2>Como chegar e onde entrar</h2>
+      <p>Subindo a Av. Giovanni Gronchi, siga a sinalização até o Portão 16, o caminho mais direto até o camarote.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Suba a Av. Giovanni Gronchi</h3>
+        <p>Siga as sinalizações da via até avistar o Portão 16 do MorumBIS.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>Passe pela revista</h3>
+        <p>Na entrada do Portão 16, você passará pela revista de segurança padrão do estádio.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>Siga pela entrada 16B</h3>
+        <p>Após a revista há duas entradas: escolha a <strong style="color:#fff">16B</strong>, não a 16A.</p>
+        <span class="badge">✓ Rota correta</span>
+      </div>
+      <div class="step reveal">
+        <div class="num">4</div>
+        <h3>Avise pelo WhatsApp</h3>
+        <p>Ao se aproximar, chame a gente no WhatsApp para recebermos você da melhor forma.</p>
+      </div>
+    </div>
+
+    <div class="map-card reveal">
+      <div class="map-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        Estádio MorumBIS · Portão 16
+      </div>
+      <iframe
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Pra%C3%A7a+Roberto+Gomes+Pedrosa,+1+-+Morumbi,+S%C3%A3o+Paulo+-+SP&output=embed">
+      </iframe>
+    </div>
+
+    <div class="callout reveal">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+      </div>
+      <div>
+        <h4>Recomendação importante</h4>
+        <p>Para aproveitar ao máximo o camarote e a partida, chegue com até <strong style="color:#fff">1 hora de antecedência</strong>. Isso garante uma entrada tranquila e tempo para se acomodar e curtir todas as comodidades antes da bola rolar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPA DOS PORTÕES ============ -->
+<section style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Orientação visual</span>
+      <h2>Mapa do Portão 16</h2>
+      <p>Depois da revista, duas entradas se abrem à sua frente. A sua é a da direita.</p>
+    </div>
+
+    <div class="diagram-card reveal">
+      <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- avenue -->
+        <line x1="60" y1="280" x2="840" y2="280" stroke="#3a3a3d" stroke-width="3" stroke-dasharray="10 10"/>
+        <text x="450" y="310" text-anchor="middle" fill="#a0a0a3" font-size="17" font-family="Manrope, sans-serif" font-weight="800" letter-spacing="1">AV. GIOVANNI GRONCHI</text>
+
+        <!-- arrow up to gate -->
+        <line x1="450" y1="278" x2="450" y2="220" stroke="#5a5a5d" stroke-width="2.5"/>
+        <polygon points="450,205 442,222 458,222" fill="#5a5a5d"/>
+
+        <!-- gate 16 box -->
+        <rect x="370" y="148" width="160" height="58" rx="10" fill="#212225" stroke="#4d4d4d" stroke-width="1.5"/>
+        <text x="450" y="183" text-anchor="middle" fill="#ffffff" font-size="19" font-family="Manrope, sans-serif" font-weight="800">PORTÃO 16</text>
+
+        <!-- security check -->
+        <line x1="450" y1="148" x2="450" y2="116" stroke="#5a5a5d" stroke-width="2.5"/>
+        <polygon points="450,101 442,118 458,118" fill="#5a5a5d"/>
+        <text x="450" y="92" text-anchor="middle" fill="#a0a0a3" font-size="15" font-family="Manrope, sans-serif" font-weight="800" letter-spacing=".5">REVISTA DE SEGURANÇA</text>
+
+        <!-- split paths -->
+        <path d="M450 88 C 480 58, 580 44, 650 40" stroke="#de0757" stroke-width="3" fill="none"/>
+        <path d="M450 88 C 420 58, 320 44, 250 40" stroke="#4d4d4d" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+
+        <!-- entrance A (not the way) -->
+        <rect x="150" y="4" width="200" height="66" rx="12" fill="rgba(255,255,255,0.03)" stroke="#4d4d4d" stroke-width="1.5"/>
+        <text x="250" y="32" text-anchor="middle" fill="#a0a0a3" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16A</text>
+        <text x="250" y="55" text-anchor="middle" fill="#7a7a7d" font-size="15" font-family="Manrope, sans-serif" font-weight="800">NÃO É POR AQUI</text>
+
+        <!-- entrance B (correct way) -->
+        <rect x="550" y="4" width="200" height="66" rx="12" fill="rgba(222,7,87,0.14)" stroke="#de0757" stroke-width="2"/>
+        <text x="650" y="32" text-anchor="middle" fill="#ffffff" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16B</text>
+        <text x="650" y="55" text-anchor="middle" fill="#ff85ac" font-size="15" font-family="Manrope, sans-serif" font-weight="800">✓ SIGA POR AQUI</text>
+      </svg>
+
+      <div class="diagram-legend">
+        <div class="item"><span class="swatch" style="background:#de0757"></span> Caminho até o camarote</div>
+        <div class="item"><span class="swatch" style="background:#4d4d4d"></span> Outra entrada do estádio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO SAIR ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Depois do jogo</span>
+      <h2>Como sair do estádio</h2>
+      <p>O fluxo de saída costuma ser intenso, siga as orientações da equipe do estádio.</p>
+    </div>
+
+    <div class="exit-list">
+      <div class="exit-item reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div>
+          <h4>Utilize o Portão 16B</h4>
+          <p>Siga as orientações da equipe do estádio até o acesso de saída pelo Portão 16B.</p>
+        </div>
+      </div>
+      <div class="exit-item reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+        <div>
+          <h4>Acesso pela Av. Giovanni Gronchi</h4>
+          <p>A saída leva diretamente à avenida, o mesmo caminho da chegada.</p>
+        </div>
+      </div>
+      <div class="exit-item reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div>
+          <h4>Trânsito costuma ser intenso</h4>
+          <p>Pode ser necessário caminhar um pouco para encontrar transporte com mais facilidade.</p>
+        </div>
+      </div>
+      <div class="exit-item reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/><path d="M9 12v9M15 12v9"/></svg></div>
+        <div>
+          <h4>Alternativa: Metrô São Paulo-Morumbi</h4>
+          <p>A cerca de 15 a 20 minutos a pé, uma boa opção quando o trânsito está pesado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE A GUTIERRE ============ -->
+<section id="sobre" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">A Gutierre Filmes</span>
+      <h2>Contamos o jogo como ele merece ser contado</h2>
+      <p>Produção audiovisual especializada em esporte, do bastidor à transmissão, do documentário ao viral.</p>
+    </div>
+
+    <div class="story-row reveal">
+      <div>
+        <blockquote>Com a câmera na mão, desafiamos o tempo — na missão de registrar a vida em movimento, em busca do milésimo que valha por milênios.</blockquote>
+      </div>
+      <div>
+        <p>Desde 2017, parceiros oficiais do São Paulo FC. Hoje também ao lado de CONMEBOL Libertadores, Leagues Cup, World Surf League, FPF/Paulistão e marcas como New Balance, Centauro e Mastercard.</p>
+        <div class="chip-row">
+          <span class="chip">Documentários</span>
+          <span class="chip">Conteúdo Viral</span>
+          <span class="chip">Publicidade</span>
+          <span class="chip">Mídia Digital</span>
+          <span class="chip">Edição no mesmo dia</span>
+          <span class="chip">Estúdio &amp; Podcast</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-strip reveal">
+      <div class="stat-cell">
+        <div class="num">2017</div>
+        <div class="lbl">Parceiros oficiais do São Paulo FC</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">78,2M</div>
+        <div class="lbl">Views · Bellingham Celebration (FC Series)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">19M</div>
+        <div class="lbl">Views · The Road to 2026, com Mbappé</div>
+      </div>
+    </div>
+
+    <div class="clients-strip reveal">
+      <span>São Paulo FC</span><span>CONMEBOL Libertadores</span><span>Leagues Cup</span>
+      <span>World Surf League</span><span>FPF · Paulistão</span><span>New Balance</span>
+      <span>Centauro</span><span>Mastercard</span>
+    </div>
+
+    <div class="video-showcase reveal">
+      <div class="player-card" id="playerCard" data-id="iEYVDvV7mKE">
+        <img src="https://img.youtube.com/vi/iEYVDvV7mKE/hqdefault.jpg" alt="" class="player-poster">
+        <div class="play player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+
+      <div class="video-grid" id="videoGrid">
+        <div class="video-thumb active" data-id="iEYVDvV7mKE">
+          <img src="https://img.youtube.com/vi/iEYVDvV7mKE/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Gre-Nal da América, o filme</div>
+        </div>
+        <div class="video-thumb" data-id="3LL8LCSwCWg">
+          <img src="https://img.youtube.com/vi/3LL8LCSwCWg/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Palmeiras campeão · Libertadores 2021</div>
+        </div>
+        <div class="video-thumb" data-id="AY0eV_9w_j8">
+          <img src="https://img.youtube.com/vi/AY0eV_9w_j8/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Um M1to no Chile · SPFCTV 4K</div>
+        </div>
+        <div class="video-thumb" data-id="0xcJ5X8yFKE">
+          <img src="https://img.youtube.com/vi/0xcJ5X8yFKE/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Muricy Corneta · SPFC 3x0 Barcelona</div>
+        </div>
+        <div class="video-thumb" data-id="BgeEQaGjaxc">
+          <img src="https://img.youtube.com/vi/BgeEQaGjaxc/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">A Glória Eterna · Fluminense campeão</div>
+        </div>
+        <div class="video-thumb" data-id="0goZGTZG3NA">
+          <img src="https://img.youtube.com/vi/0goZGTZG3NA/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Pulso: Alianza Lima 2025</div>
+        </div>
+        <div class="video-thumb" data-id="rXGMPTkSHHw">
+          <img src="https://img.youtube.com/vi/rXGMPTkSHHw/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Camisa Home 2026 · SPFC + New Balance</div>
+        </div>
+        <div class="video-thumb" data-id="NEme5DAXwtk">
+          <img src="https://img.youtube.com/vi/NEme5DAXwtk/hqdefault.jpg" alt="" loading="lazy">
+          <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="ttl">Mães que movem · Centauro</div>
+        </div>
+      </div>
+
+      <div class="more-videos">
+        <a href="https://youtube.com/playlist?list=PLvwXH09qCVVCJGjcH2n9d0fnhjNplAt86" target="_blank" rel="noopener">
+          Ver todos os vídeos no YouTube
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="wrap">
+    <div class="reveal">
+      <blockquote>Mais do que um jogo, esse é um momento pra gente viver junto, <span>do nosso jeito</span>: com história, emoção e boas companhias.</blockquote>
+      <a class="btn btn-primary" id="whatsClosing" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.9 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.81 2 .88 2.15.07.14.12.31.02.5-.1.19-.15.3-.29.46-.14.16-.3.36-.43.48-.14.14-.29.29-.13.57.17.28.75 1.24 1.61 2.01 1.1 1 2.03 1.31 2.31 1.46.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+        Falar com a gente agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORM CTA ============ -->
+<section>
+  <div class="wrap">
+    <div class="form-card reveal">
+      <div>
+        <h3>Nos ajude a melhorar sua experiência</h3>
+        <p>Responda o formulário rápido "Experiência MorumBIS - Pré-jogo" antes da partida.</p>
+      </div>
+      <a class="btn btn-primary" id="formLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Responder formulário
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/logo.png" alt="" style="width:24px;height:24px;object-fit:contain;"> GUTIERRE FILMES</div>
+        <p class="footer-tag">Maze, minimal, sophisticated alternatives. Histórias contadas com precisão e emoção.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:contato@gutierrefilmes.com">contato@gutierrefilmes.com</a>
+        <a href="https://www.gutierrefilmes.com" target="_blank" rel="noopener">www.gutierrefilmes.com</a>
+        <a href="https://instagram.com/gutierrefilmes" target="_blank" rel="noopener">@gutierrefilmes</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Gutierre Filmes. Todos os direitos reservados.</span>
+      <span>Camarote MorumBIS · Guia do convidado</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="fab" id="whatsFab" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.44.79 3.06 1.2 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91C21.9 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.3-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.81 2 .88 2.15.07.14.12.31.02.5-.1.19-.15.3-.29.46-.14.16-.3.36-.43.48-.14.14-.29.29-.13.57.17.28.75 1.24 1.61 2.01 1.1 1 2.03 1.31 2.31 1.46.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.23.63-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+  // ---- CONFIG: edite estes valores antes de publicar ----
+  const CONFIG = {
+    whatsappNumber: "5511990043899",
+    whatsappMessage: "Olá! Estou indo para o jogo no camarote da Gutierre Filmes e gostaria de ajuda com o acesso 🙂",
+    googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScPOWyLr5liadintz7HBD1ossQv6u7H439be0FuCHB6iY-hZw/viewform?usp=dialog",
+    playlistId: "PLvwXH09qCVVCJGjcH2n9d0fnhjNplAt86"
+  };
+
+  const waLink = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+  ["whatsHero","whatsClosing","whatsFab"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.href = waLink;
+  });
+  const formEl = document.getElementById("formLink");
+  if (formEl) formEl.href = CONFIG.googleFormUrl;
+
+  // ---- Reveal on scroll ----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---- Hide the floating WhatsApp fab once the closing section is reached ----
+  const fab = document.getElementById('whatsFab');
+  const closingSection = document.querySelector('.closing');
+  if (fab && closingSection) {
+    const fabIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => fab.classList.toggle('is-hidden', e.isIntersecting));
+    }, { rootMargin: '0px 0px -40% 0px' });
+    fabIo.observe(closingSection);
+  }
+
+  // ---- Video showcase: click a thumbnail (or the main poster) to load it ----
+  // YouTube embeds return "Erro 153" when the page is opened directly from disk
+  // (file:// has no valid origin for the player). In that case we just open the
+  // video on YouTube in a new tab instead of showing a broken embed. Once this
+  // file is hosted on a real http/https address, embeds work normally below.
+  const isFileProtocol = window.location.protocol === 'file:';
+  const playerCard = document.getElementById('playerCard');
+
+  function loadMainVideo(id, title) {
+    if (!id || !playerCard) return;
+    if (isFileProtocol) {
+      window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener');
+      return;
+    }
+    const origin = encodeURIComponent(window.location.origin);
+    playerCard.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&autoplay=1&origin=${origin}" title="${title || 'Vídeo Gutierre Filmes'}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    document.querySelectorAll('.video-thumb').forEach(t => t.classList.remove('active'));
+    playerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (playerCard) {
+    playerCard.addEventListener('click', () => loadMainVideo(playerCard.dataset.id));
+  }
+
+  document.querySelectorAll('.video-thumb').forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      const id = thumb.dataset.id;
+      const title = thumb.querySelector('.ttl')?.textContent;
+      loadMainVideo(id, title);
+      document.querySelectorAll('.video-thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    });
+  });
+
+  // ---- Hero ambient background: plays the Gutierre playlist muted, cycling videos.
+  // Visitor can tap "Ativar som" to unmute the current video.
+  // Built as a plain iframe + postMessage commands (not the full YT.Player API),
+  // because YT.Player() replaces the target element and can force the page to
+  // jump back to the top when the embed initializes. ----
+  let heroIframe = null;
+  let heroUnmuted = false;
+
+  // On small screens we skip the autoplaying background video: it's pure decoration,
+  // costs the guest mobile data/battery, and YouTube's mobile autoplay is unreliable —
+  // the static gradient background (already in place) covers perfectly with zero risk.
+  const HERO_VIDEO_MIN_WIDTH = 768;
+
+  (function initHeroVideo(){
+    const wrap = document.getElementById('heroVideoWrap');
+    if (!wrap) return;
+    if (window.innerWidth < HERO_VIDEO_MIN_WIDTH || window.location.protocol === 'file:') {
+      const toggle = document.getElementById('soundToggle');
+      if (toggle) toggle.style.display = 'none';
+      return;
+    }
+    const origin = encodeURIComponent(window.location.origin);
+    const src = `https://www.youtube.com/embed/videoseries?list=${CONFIG.playlistId}&autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&origin=${origin}`;
+    heroIframe = document.createElement('iframe');
+    heroIframe.src = src;
+    heroIframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    heroIframe.setAttribute('frameborder', '0');
+    heroIframe.setAttribute('tabindex', '-1');
+    heroIframe.setAttribute('title', 'Vídeos Gutierre Filmes');
+    wrap.appendChild(heroIframe);
+  })();
+
+  function ytCommand(func, args) {
+    if (!heroIframe || !heroIframe.contentWindow) return;
+    heroIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args || [] }), '*');
+  }
+
+  const soundToggle = document.getElementById('soundToggle');
+  const soundIconOff = document.getElementById('soundIconOff');
+  const soundIconOn = document.getElementById('soundIconOn');
+  const soundLabel = document.getElementById('soundLabel');
+
+  if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+      heroUnmuted = !heroUnmuted;
+      if (heroUnmuted) {
+        ytCommand('unMute');
+        ytCommand('setVolume', [70]);
+        soundIconOff.style.display = 'none';
+        soundIconOn.style.display = 'block';
+        soundLabel.textContent = 'Silenciar';
+      } else {
+        ytCommand('mute');
+        soundIconOff.style.display = 'block';
+        soundIconOn.style.display = 'none';
+        soundLabel.textContent = 'Ativar som';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
