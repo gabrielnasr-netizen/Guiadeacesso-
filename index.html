@@ -347,12 +347,28 @@
     padding:44px 28px 30px;
     box-shadow:var(--shadow-md);
   }
+  .diagram-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .diagram-card svg{width:100%;height:auto;display:block;}
   .diagram-legend{
     display:flex;gap:28px;justify-content:center;margin-top:24px;flex-wrap:wrap;
   }
   .diagram-legend .item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-1);}
   .diagram-legend .swatch{width:12px;height:12px;border-radius:3px;}
+  .diagram-hint{display:none;}
+  /* Below ~640px the diagram's text becomes unreadable if it shrinks to fit
+     the screen, so instead it keeps a legible min-width and scrolls sideways. */
+  @media (max-width:640px){
+    .diagram-card{padding:32px 20px 26px;}
+    .diagram-card svg{min-width:580px;}
+    .diagram-hint{
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      margin-top:16px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+      color:var(--text-2);
+      animation:hint-slide 1.6s ease-in-out infinite;
+    }
+    .diagram-hint svg{width:13px;height:13px;}
+  }
+  @keyframes hint-slide{0%,100%{transform:translateX(0);opacity:.7;}50%{transform:translateX(5px);opacity:1;}}
 
   /* ---------- Exit steps ---------- */
   .exit-list{
@@ -708,6 +724,7 @@
     </div>
 
     <div class="diagram-card reveal">
+      <div class="diagram-scroll">
       <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
         <!-- avenue -->
         <line x1="60" y1="280" x2="840" y2="280" stroke="#3a3a3d" stroke-width="3" stroke-dasharray="10 10"/>
@@ -740,6 +757,12 @@
         <text x="650" y="32" text-anchor="middle" fill="#ffffff" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16B</text>
         <text x="650" y="55" text-anchor="middle" fill="#ff85ac" font-size="15" font-family="Manrope, sans-serif" font-weight="800">✓ SIGA POR AQUI</text>
       </svg>
+      </div>
+
+      <p class="diagram-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        Arraste para o lado
+      </p>
 
       <div class="diagram-legend">
         <div class="item"><span class="swatch" style="background:#de0757"></span> Caminho até o camarote</div>
