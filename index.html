@@ -320,6 +320,29 @@
   }
   .map-card .map-tag svg{width:15px;height:15px;color:var(--accent);}
 
+  /* ---------- Route video (vertical walkthrough) ---------- */
+  .route-video{
+    max-width:900px;margin:56px auto 0;
+    display:flex;align-items:center;gap:40px;
+    background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-l);
+    padding:36px 40px;box-shadow:var(--shadow-md);
+  }
+  .route-video-head{flex:1;}
+  .route-video-head h3{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:10px;}
+  .route-video-head p{color:var(--text-2);font-size:14.5px;line-height:1.6;max-width:380px;}
+  .route-video-frame{
+    flex-shrink:0;width:220px;aspect-ratio:9/16;
+    border-radius:var(--radius-m);overflow:hidden;
+    border:1px solid var(--border-strong);box-shadow:var(--shadow-lg);
+    background:#000;
+  }
+  .route-video-frame video{width:100%;height:100%;object-fit:cover;display:block;}
+  @media (max-width:768px){
+    .route-video{flex-direction:column;padding:32px 24px;text-align:center;gap:24px;}
+    .route-video-head p{max-width:none;}
+    .route-video-frame{width:100%;max-width:280px;}
+  }
+
   /* ---------- Callout ---------- */
   .callout{
     max-width:900px;margin:64px auto 0;
@@ -638,7 +661,7 @@
       </div>
       <div class="fact">
         <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-6h6v6"/></svg>Entrada</div>
-        <div class="fvalue">Portão 16, acesso 16B</div>
+        <div class="fvalue">Portão 16, acesso 16A</div>
       </div>
       <div class="fact">
         <div class="flabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Chegue com</div>
@@ -679,8 +702,8 @@
       </div>
       <div class="step reveal">
         <div class="num">3</div>
-        <h3>Siga pela entrada 16B</h3>
-        <p>Após a revista há duas entradas: escolha a <strong style="color:#fff">16B</strong>, não a 16A.</p>
+        <h3>Siga pela entrada 16A</h3>
+        <p>Após a revista há duas entradas: escolha a <strong style="color:#fff">16A</strong>, não a 16B.</p>
         <span class="badge">✓ Rota correta</span>
       </div>
       <div class="step reveal">
@@ -700,6 +723,16 @@
         referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps?q=Pra%C3%A7a+Roberto+Gomes+Pedrosa,+1+-+Morumbi,+S%C3%A3o+Paulo+-+SP&output=embed">
       </iframe>
+    </div>
+
+    <div class="route-video reveal">
+      <div class="route-video-head">
+        <h3>Veja o caminho em vídeo</h3>
+        <p>Gravamos o trajeto até a entrada certa para facilitar ainda mais a sua chegada.</p>
+      </div>
+      <div class="route-video-frame">
+        <video src="/assets/como-chegar.mov" controls playsinline preload="metadata" title="Como chegar até o camarote"></video>
+      </div>
     </div>
 
     <div class="callout reveal">
@@ -749,12 +782,12 @@
 
         <!-- entrance A (not the way) -->
         <rect x="150" y="4" width="200" height="66" rx="12" fill="rgba(255,255,255,0.03)" stroke="#4d4d4d" stroke-width="1.5"/>
-        <text x="250" y="32" text-anchor="middle" fill="#a0a0a3" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16A</text>
+        <text x="250" y="32" text-anchor="middle" fill="#a0a0a3" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16B</text>
         <text x="250" y="55" text-anchor="middle" fill="#7a7a7d" font-size="15" font-family="Manrope, sans-serif" font-weight="800">NÃO É POR AQUI</text>
 
         <!-- entrance B (correct way) -->
         <rect x="550" y="4" width="200" height="66" rx="12" fill="rgba(222,7,87,0.14)" stroke="#de0757" stroke-width="2"/>
-        <text x="650" y="32" text-anchor="middle" fill="#ffffff" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16B</text>
+        <text x="650" y="32" text-anchor="middle" fill="#ffffff" font-size="19" font-family="Manrope, sans-serif" font-weight="800">ENTRADA 16A</text>
         <text x="650" y="55" text-anchor="middle" fill="#ff85ac" font-size="15" font-family="Manrope, sans-serif" font-weight="800">✓ SIGA POR AQUI</text>
       </svg>
       </div>
@@ -785,8 +818,8 @@
       <div class="exit-item reveal">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-6h6v6"/></svg></div>
         <div>
-          <h4>Utilize o Portão 16B</h4>
-          <p>Siga as orientações da equipe do estádio até o acesso de saída pelo Portão 16B.</p>
+          <h4>Utilize o Portão 16A</h4>
+          <p>Siga as orientações da equipe do estádio até o acesso de saída pelo Portão 16A.</p>
         </div>
       </div>
       <div class="exit-item reveal">
