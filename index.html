@@ -1029,10 +1029,20 @@
   // ---- Hero cinematic intro: after a few seconds (or as soon as the visitor
   // scrolls), the overlay text slides away leaving just the video with a small
   // corner title. The same info reappears right below as they scroll into
-  // "Como chegar". Skipped for prefers-reduced-motion. ----
+  // "Como chegar". The collapse animation itself is skipped for
+  // prefers-reduced-motion, but the sound-toggle visibility fix below always
+  // runs since it's a layout correctness fix, not motion. ----
   (function heroIntroCollapse(){
     const hero = document.querySelector('.hero');
     if (!hero) return;
+
+    // Hide the sound toggle once the hero has mostly scrolled out of view, so
+    // it doesn't linger behind the fixed topbar.
+    const exitIo = new IntersectionObserver((entries) => {
+      entries.forEach(e => hero.classList.toggle('exited', !e.isIntersecting));
+    }, { threshold: 0, rootMargin: '-72px 0px 0px 0px' });
+    exitIo.observe(hero);
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let collapsed = false;
     function collapse(){
@@ -1053,13 +1063,6 @@
     window.addEventListener('scroll', () => {
       if (window.scrollY > 40) { clearTimeout(timer); collapse(); }
     }, { passive: true, once: true });
-
-    // Hide the corner title / sound toggle once the hero has mostly scrolled
-    // out of view, so they don't linger behind the fixed topbar.
-    const exitIo = new IntersectionObserver((entries) => {
-      entries.forEach(e => hero.classList.toggle('exited', !e.isIntersecting));
-    }, { threshold: 0, rootMargin: '-72px 0px 0px 0px' });
-    exitIo.observe(hero);
   })();
 
   // ---- Reveal on scroll ----
